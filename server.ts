@@ -7,7 +7,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3019;
 
 app.use(express.json({ limit: "10mb" }));
 
@@ -317,6 +317,7 @@ async function startServer() {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
+      optimizeDeps: { noDiscovery: true },
     });
     app.use(vite.middlewares);
   } else {
