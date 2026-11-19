@@ -11,6 +11,17 @@ const PORT = Number(process.env.PORT) || 3019;
 
 app.use(express.json({ limit: "10mb" }));
 
+app.use((_req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "*");
+  res.setHeader("Access-Control-Allow-Private-Network", "true");
+  res.setHeader("Content-Security-Policy", "frame-ancestors *");
+  res.setHeader("X-Frame-Options", "ALLOWALL");
+  if (_req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+
 const getGenAI = () => {
   const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY || "";
   return new GoogleGenAI({
@@ -193,7 +204,7 @@ User Choice: ${userChoice}`;
     const newHistory = [...history, { role: 'user', parts: [{ text: promptText }] }];
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+      model: "gemini-3.5-flash-lite",
       contents: newHistory,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
@@ -267,12 +278,12 @@ app.post("/api/image/generate", async (req, res) => {
 
 app.post("/api/chat", async (req, res) => {
   try {
-    const { chatHistory = [], message, model = 'gemini-3.7-flash', gameState } = req.body;
+    const { chatHistory = [], message, model = 'gemini-3.5-flash-lite', gameState } = req.body;
     const ai = getGenAI();
 
     const selectedModel = model === 'gemini-flash-lite-latest' || model === 'gemini-3.1-flash-lite'
       ? 'gemini-3.1-flash-lite'
-      : 'gemini-3.7-flash';
+      : 'gemini-3.5-flash-lite';
 
     const systemInstruction = `You are a helpful Oracle in a dark fantasy text adventure game.
 You can answer the user's questions about the world, their current quest, characters, companions, or give hints.
@@ -315,7 +326,7 @@ Keep responses concise and in character.`;
 async function startServer() {
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false },
       appType: "spa",
       optimizeDeps: { noDiscovery: true },
     });

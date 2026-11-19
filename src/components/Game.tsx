@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { generateStoryStep, generateImage, generateChatResponse, GameState } from '../services/gemini';
 import { Scroll, Backpack, Image as ImageIcon, MessageSquare, Send, Loader2, Zap, Brain, Save, ToggleLeft, ToggleRight, BookOpen, Search, Users, Swords, Shield, Heart, Sparkles, Info, Sword, Download } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
+const ReactMarkdown = ({ children }: { children?: any; components?: any }) => <div className="whitespace-pre-wrap">{children}</div>;
 
 export default function Game() {
   const [gameState, setGameState] = useState<GameState | null>(null);
