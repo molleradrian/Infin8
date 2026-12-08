@@ -186,9 +186,9 @@ export default function Game() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-200 font-sans flex overflow-hidden">
+    <div className="h-dvh min-h-0 bg-zinc-950 text-zinc-200 font-sans flex flex-col lg:flex-row overflow-hidden">
       {/* Left Sidebar - Game State */}
-      <div className="w-80 bg-zinc-900 border-r border-zinc-805 flex flex-col h-screen shrink-0">
+      <div className="w-full lg:w-80 bg-zinc-900 border-b lg:border-b-0 lg:border-r border-zinc-805 flex flex-col h-[42dvh] lg:h-full shrink-0">
         <div className="p-5 border-b border-zinc-800 bg-zinc-950/20">
           <h1 className="text-lg font-bold text-white flex items-center gap-2">
             <Scroll className="text-indigo-400" size={20} />
@@ -224,7 +224,7 @@ export default function Game() {
           })}
         </div>
         
-        <div className="flex-1 overflow-y-auto p-5 space-y-6">
+        <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-6">
           {activeTab === 'quest' && (
             <div className="space-y-6">
               {/* Quest Tracker */}
@@ -698,9 +698,9 @@ export default function Game() {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-screen relative">
-        <div className="flex-1 overflow-y-auto">
-          <div className="max-w-4xl mx-auto w-full p-8 pb-32">
+      <div className="flex-1 min-h-0 min-w-0 flex flex-col relative">
+        <div className="flex-1 min-h-0 overflow-y-auto">
+          <div className="max-w-4xl mx-auto w-full p-4 sm:p-6 lg:p-8 pb-32">
             
             {/* Scene Image */}
             <div className="w-full aspect-video bg-zinc-900 rounded-2xl border border-zinc-800 overflow-hidden relative mb-8 shadow-2xl">
